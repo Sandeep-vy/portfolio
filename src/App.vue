@@ -45,11 +45,24 @@ const consulting = [
   ['Frontend ownership and client delivery', 'I built the entire frontend in Vue and Quasar, gathered requirements and led demos. The project earned a 95% client satisfaction score.']
 ]
 const roles = [
-  { company: 'M2P Fintech', start: 'Dec 2024', end: 'Present', title: 'Senior SDE 2',
+  { company: 'M2P Fintech', start: '2024-12', end: 'Present', title: 'Senior SDE 2',
     summary: 'I build and operate the core loan management system that generates 80% of company revenue. I lead production stability work across India, the Middle East and Southeast Asia.', work: lending },
-  { company: 'LTIMindtree', start: 'Aug 2021', end: 'Dec 2024', title: 'Senior Software Engineer',
+  { company: 'LTIMindtree', start: '2021-08', end: 'Dec 2024', title: 'Senior Software Engineer',
     summary: 'I built Java microservices and a Vue frontend, halved video processing times and helped reduce bugs by 30%.', work: consulting }
 ]
+const monthLabel = new Intl.DateTimeFormat("en-US", { month: "short", year: "numeric", timeZone: "UTC" })
+const firstMonth = Math.min(...roles.map(({ start }) => {
+  const [year, month] = start.split("-").map(Number)
+  return year * 12 + month - 1
+}))
+const today = new Date()
+const elapsedMonths = today.getFullYear() * 12 + today.getMonth() - firstMonth
+const experienceYears = Math.max(5.5, elapsedMonths / 12).toFixed(1)
+const description = document.querySelector("meta[name=description]")
+if (description) {
+  description.content = description.content.replace("with experience in", `with ${experienceYears}+ years of experience in`)
+}
+
 const skills = [
   ['Backend', 'Java, Spring Boot, Spring Cloud, Spring Security, Hibernate/JPA, Resilience4j, Quartz'],
   ['Data & messaging', 'SQL, MySQL, PostgreSQL, Redis, Apache Kafka'],
@@ -99,7 +112,7 @@ const resources = [
         <div class="location row items-center"><MapPin :size="16"/> Bengaluru, India</div>
         <h1>Sandeep V Y</h1>
         <h2>Senior Backend Engineer</h2>
-        <p><strong>Senior Backend Engineer with 5.5+ years of experience owning systems from design to production.</strong> I build resilient microservices with Java, Spring Boot, and Kafka, and improve performance and stability at scale.</p>
+        <p><strong>Senior Backend Engineer with {{ experienceYears }}+ years of experience owning systems from design to production.</strong> I build resilient microservices with Java, Spring Boot, and Kafka, and improve performance and stability at scale.</p>
         <div class="row items-center actions">
           <q-btn no-caps rounded unelevated class="primary" href="#experience">Explore work <ArrowDown :size="18"/></q-btn>
           <q-btn no-caps rounded outline href="/Sandeep-VY-Resume.pdf" download="Sandeep-VY-Resume.pdf"><Download :size="17"/> Download Resume</q-btn>
@@ -112,7 +125,7 @@ const resources = [
     <section id="experience">
       <h2>Work experience</h2>
       <article v-for="role in roles" :key="role.company" class="job" :class="{ current: role.work === lending }">
-        <div class="dates"><div><strong>{{ role.start }} – {{ role.end }}</strong></div></div>
+        <div class="dates"><div><strong>{{ monthLabel.format(new Date(role.start)) }} – {{ role.end }}</strong></div></div>
         <div class="career">
           <h3>{{ role.company }}</h3>
           <h4>{{ role.title }}</h4>
