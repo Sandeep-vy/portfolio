@@ -109,10 +109,13 @@ const resources = [
     <section class="intro" aria-label="About">
       <img class="personal-art intro-art" src="/deadlift.png" alt="Neon illustration of an athlete lifting a barbell" />
       <div class="bio">
-        <div class="location row items-center"><MapPin :size="16"/> Bengaluru, India</div>
+        <div class="bio-meta row items-center">
+          <span class="experience-badge"><Award :size="17" aria-hidden="true"/>{{ experienceYears }}+ years of experience</span>
+          <span class="location row items-center"><MapPin :size="16"/> Bengaluru, India</span>
+        </div>
         <h1>Sandeep V Y</h1>
         <h2>Senior Backend Engineer</h2>
-        <p><strong>Senior Backend Engineer with {{ experienceYears }}+ years of experience owning systems from design to production.</strong> I build resilient microservices with Java, Spring Boot, and Kafka, and improve performance and stability at scale.</p>
+        <p><strong>I own backend systems from design to production.</strong> I build resilient microservices with Java, Spring Boot, and Kafka, and improve performance and stability at scale.</p>
         <div class="row items-center actions">
           <q-btn no-caps rounded unelevated class="primary" href="#experience">Explore work <ArrowDown :size="18"/></q-btn>
           <q-btn no-caps rounded outline href="/Sandeep-VY-Resume.pdf" download="Sandeep-VY-Resume.pdf"><Download :size="17"/> Download Resume</q-btn>
